@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aurelia helps ambitious businesses grow with thoughtful strategy, creative design and digital solutions that make an impact.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101010">
+<title>Aurelia Studio | Strategy, Design & Digital Growth</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#101010;--paper:#f5f3ef;--gold:#c9a45c;--line:rgba(255,255,255,.16)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,calc(100% - 48px));margin:auto}
+
+.site-header{height:84px;background:#101010;color:#fff;border-bottom:1px solid rgba(255,255,255,.1);position:sticky;top:0;z-index:20}
+.nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:700;letter-spacing:3px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--gold);color:var(--gold);font-family:"Playfair Display",serif;font-size:22px}
+.brand-dot{color:var(--gold)}
+.main-nav{display:flex;align-items:center;gap:37px;font-size:12px;color:#d4d1ca}
+.main-nav a{transition:color .2s}
+.main-nav a:hover{color:var(--gold)}
+.nav-cta{border:1px solid rgba(201,164,92,.65);padding:11px 17px;color:#fff}
+.nav-cta span{color:var(--gold);margin-left:10px}
+.nav-toggle,.menu-button{display:none}
+
+.hero{background:#101010;color:#fff;position:relative;overflow:hidden;padding:92px 0 28px;min-height:650px}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(167,125,57,.16),transparent 68%);right:0;top:-110px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;min-height:490px;position:relative}
+.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:700;color:#b7a27d;display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.eyebrow-line{display:inline-block;width:28px;height:1px;background:var(--gold)}
+.hero h1,.statement h2,.contact h2{font:500 clamp(48px,6.3vw,82px)/1.08 "Playfair Display",serif;letter-spacing:-2px}
+h1 em,h2 em{font-weight:500;color:var(--gold)}
+.hero-text{max-width:470px;color:#bcb9b2;font-size:15px;line-height:1.9;margin:25px 0 30px}
+.hero-actions{display:flex;align-items:center;gap:27px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:28px;padding:15px 20px;font-size:11px;font-weight:700;letter-spacing:.4px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-3px)}
+.button-gold{background:var(--gold);color:#151515}
+.button-gold:hover{background:#d8b875}
+.button span{font-size:17px}
+.text-link{font-size:11px;color:#e4e0d8}
+.text-link span{color:var(--gold);margin-left:8px}
+.hero-proof{display:flex;align-items:center;gap:15px;margin-top:62px}
+.proof-avatars{display:flex;padding-left:5px}
+.proof-avatars span{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#6f6250;border:2px solid #101010;margin-left:-6px;font:12px "Playfair Display",serif}
+.proof-avatars span:nth-child(2){background:#887b6b}
+.proof-avatars span:nth-child(3){background:#b18c52}
+.hero-proof p{font-size:10px;line-height:1.5;color:#aaa69e}
+.hero-proof strong{color:#f0ede6;font-weight:600}
+
+.hero-art{height:440px;position:relative;display:grid;place-items:center}
+.art-orb{width:270px;height:350px;border-radius:48% 48% 43% 43%;background:linear-gradient(115deg,#5b4828 0%,#d8b46d 23%,#7c5c2d 42%,#e5c785 60%,#6e512a 82%,#c49c55 100%);box-shadow:inset 18px 0 30px rgba(255,255,255,.2),inset -22px 0 32px rgba(0,0,0,.4),0 35px 80px rgba(0,0,0,.45);transform:rotate(23deg);position:relative;z-index:2}
+.art-orb:after{content:"";position:absolute;inset:14px 45% 14px 18%;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,.3),transparent);filter:blur(8px)}
+.art-ring{position:absolute;border:1px solid rgba(201,164,92,.45);border-radius:50%;width:390px;height:160px;transform:rotate(-32deg);z-index:3}
+.ring-two{width:430px;height:190px;transform:rotate(54deg);border-color:rgba(255,255,255,.16)}
+.art-caption{position:absolute;bottom:12px;left:8%;right:8%;display:flex;justify-content:space-between;color:#aaa;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.art-vertical{position:absolute;right:0;top:45%;writing-mode:vertical-rl;font-size:8px;letter-spacing:3px;color:#9d8b68}
+.hero-bottom{border-top:1px solid var(--line);padding-top:21px;display:flex;align-items:center;gap:24px;color:#aaa;font-size:9px;letter-spacing:2px}
+.hero-bottom i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+
+.section-pad{padding:112px 0}
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:90px;align-items:center}
+.eyebrow.dark{color:#88734d}
+h2{font:500 clamp(37px,4.5vw,57px)/1.15 "Playfair Display",serif;letter-spacing:-1.2px}
+h2 em{color:#a98549}
+.intro-content{padding-top:35px}
+.large-copy{font:500 20px/1.6 "Playfair Display",serif;margin-bottom:19px}
+.intro-content>p:not(.large-copy){color:#77736c;font-size:13px;line-height:1.9}
+.dark-link{display:inline-block;margin-top:26px;font-size:11px;font-weight:700;border-bottom:1px solid #bda16b;padding-bottom:8px}
+.dark-link span{color:#a98549;margin-left:15px}
+
+.services{background:#141414;color:#fff}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:54px}
+.section-heading h2{font-size:54px}
+.heading-note{max-width:290px;color:#aaa69e;font-size:13px;line-height:1.8;margin-bottom:7px}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.service-card{padding:27px 24px 25px 0;min-height:280px;position:relative;border-right:1px solid var(--line);margin-right:24px}
+.service-card:last-child{border-right:0;margin-right:0}
+.service-number{font-size:10px;color:#a18c65;letter-spacing:1px}
+.service-icon{font-size:27px;color:var(--gold);margin:32px 0 18px}
+.service-card h3{font:500 21px "Playfair Display",serif;margin-bottom:12px}
+.service-card p{font-size:11px;line-height:1.8;color:#aaa69e;max-width:220px}
+.service-card>a{position:absolute;bottom:25px;right:24px;color:var(--gold);font-size:20px}
+
+.statement{background:linear-gradient(90deg,rgba(12,12,12,.95),rgba(12,12,12,.72)),radial-gradient(ellipse at 80% 50%,#72572c,#151515 65%);color:#fff;padding:115px 0}
+.statement-inner{max-width:780px}
+.statement h2{font-size:clamp(54px,7vw,88px)}
+.statement-inner>p:not(.eyebrow){max-width:450px;color:#bbb6ad;font-size:13px;line-height:1.9;margin:25px 0 29px}
+.button-outline{border:1px solid rgba(201,164,92,.7);color:#fff;background:transparent}
+.button-outline:hover{background:rgba(201,164,92,.12)}
+
+.process{background:#f5f3ef}
+.dark-note{color:#77736c}
+.process-list{border-top:1px solid #d8d4cc}
+.process-item{display:grid;grid-template-columns:90px 1fr 30px;align-items:center;gap:20px;padding:25px 0;border-bottom:1px solid #d8d4cc}
+.process-item>span{font-size:11px;color:#a98549}
+.process-item h3{font:500 21px "Playfair Display",serif;margin-bottom:4px}
+.process-item p{font-size:12px;color:#77736c}
+.process-item b{font-size:19px;color:#a98549;font-weight:400}
+
+.contact{background:#141414;color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr .8fr;gap:100px}
+.contact h2{font-size:clamp(52px,6vw,76px)}
+.contact-copy{font-size:13px;color:#aaa69e;max-width:340px;margin:25px 0 22px;line-height:1.9}
+.email-link{font:20px "Playfair Display",serif;color:var(--gold);border-bottom:1px solid rgba(201,164,92,.4);padding-bottom:8px;display:inline-block}
+.email-link span{font:16px "DM Sans";margin-left:14px}
+.contact-form{display:flex;flex-direction:column;padding-top:12px}
+.contact-form label{font-size:10px;color:#c9c4ba;margin:0 0 7px}
+.contact-form input,.contact-form textarea{background:transparent;border:0;border-bottom:1px solid #494743;padding:12px 0;color:#fff;font:12px "DM Sans";outline:none;resize:vertical;margin-bottom:24px}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#77736c}
+.contact-form button{align-self:flex-start;margin-top:4px}
+.contact-form small{font-size:9px;color:#77736c;margin-top:14px;line-height:1.6}
+
+.site-footer{background:#0d0d0d;color:#fff;padding:35px 0 20px}
+.footer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:35px}
+.footer-top p{font-size:11px;line-height:1.8;color:#8e8a83}
+.back-top{font-size:9px;letter-spacing:1.5px;color:#c8a45f}
+.footer-bottom{border-top:1px solid #292929;padding-top:18px;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#77736c}
+.footer-bottom div{display:flex;gap:20px}
+.footer-bottom a:hover{color:var(--gold)}
+
+@media(max-width:850px){
+.main-nav{gap:20px}
+.hero-grid{grid-template-columns:1fr .8fr}
+.art-orb{width:210px;height:290px}
+.art-ring{width:300px}
+.intro-grid{gap:45px}
+.service-grid{grid-template-columns:repeat(2,1fr);row-gap:25px}
+.service-card:nth-child(2){border-right:0;margin-right:0}
+.service-card:nth-child(3){border-top:1px solid var(--line);padding-top:25px}
+.service-card:nth-child(4){border-top:1px solid var(--line);padding-top:25px}
+.contact-grid{gap:55px}
+}
+
+@media(max-width:640px){
+.container{width:min(100% - 36px,500px)}
+.site-header{height:72px}
+.menu-button{display:flex;flex-direction:column;gap:5px;cursor:pointer}
+.menu-button span{width:23px;height:1px;background:#fff;display:block}
+.main-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#101010;padding:22px 24px 28px;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #292929}
+.main-nav a{padding:13px 0;border-bottom:1px solid #292929}
+.main-nav .nav-cta{margin-top:12px;padding:12px 14px;text-align:center;border:1px solid rgba(201,164,92,.65)}
+.nav-toggle:checked~.main-nav{display:flex}
+.hero{padding:65px 0 24px}
+.hero-grid{grid-template-columns:1fr;min-height:0}
+.hero h1{font-size:56px}
+.hero-text{font-size:13px;max-width:390px}
+.hero-proof{margin-top:38px}
+.hero-art{height:320px;margin-top:10px}
+.art-orb{width:170px;height:230px}
+.art-ring{width:280px;height:120px}
+.ring-two{width:300px;height:135px}
+.art-caption{bottom:0}
+.art-vertical{right:8%}
+.hero-bottom{gap:11px;justify-content:space-between;font-size:7px;letter-spacing:1px}
+.hero-bottom i{width:3px;height:3px}
+.section-pad{padding:78px 0}
+.intro-grid,.contact-grid{grid-template-columns:1fr;gap:28px}
+.intro-content{padding-top:0}
+.large-copy{font-size:18px}
+.section-heading{display:block;margin-bottom:36px}
+.section-heading h2{font-size:44px}
+.heading-note{margin-top:18px}
+.service-grid{grid-template-columns:1fr 1fr}
+.service-card{min-height:265px;padding-right:12px;margin-right:14px}
+.service-card:nth-child(2){margin-right:0}
+.service-card h3{font-size:18px}
+.service-card p{font-size:10px}
+.service-card>a{right:10px}
+.statement{padding:82px 0}
+.statement h2{font-size:57px}
+.process-item{grid-template-columns:36px 1fr 20px;gap:10px;padding:20px 0}
+.process-item h3{font-size:18px}
+.process-item p{font-size:11px}
+.contact h2{font-size:60px}
+.contact-form{padding-top:18px}
+.footer-top{align-items:flex-start;gap:22px;flex-wrap:wrap}
+.footer-top p{order:3;width:100%}
+.back-top{margin-top:9px}
+.footer-bottom{gap:13px;flex-wrap:wrap}
+.footer-bottom div{width:100%;order:3}
+.footer-bottom div a{margin-right:8px}
+}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+<div class="container nav-wrap">
+<a class="brand" href="#home" aria-label="Aurelia home">
+<span class="brand-mark">A</span>
+<span>AURELIA<span class="brand-dot">.</span></span>
+</a>
+
+<input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Open navigation">
+<label class="menu-button" for="nav-toggle"><span></span><span></span><span></span></label>
+
+<nav class="main-nav" aria-label="Main navigation">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#work">Our approach</a>
+<a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-glow"></div>
+<div class="container hero-grid">
+
+<div class="hero-copy">
+<p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT CREATIVE & DIGITAL STUDIO</p>
+
+<h1>Make your next<br><em>big move</em> matter.</h1>
+
+<p class="hero-text">We help ambitious businesses turn bold ideas into meaningful brands, better digital experiences and measurable growth.</p>
+
+<div class="hero-actions">
+<a href="#contact" class="button button-gold">Start a conversation <span>↗</span></a>
+<a href="#services" class="text-link">Explore what we do <span>↓</span></a>
+</div>
+
+<div class="hero-proof">
+<div class="proof-avatars"><span>J</span><span>M</span><span>A</span></div>
+<p><strong>Built around your ambition.</strong><br>Thoughtful work. Lasting results.</p>
+</div>
+</div>
+
+<div class="hero-art" aria-label="Abstract gold architectural sculpture">
+<div class="art-ring ring-one"></div>
+<div class="art-ring ring-two"></div>
+<div class="art-orb"></div>
+<div class="art-caption"><span>01 / 03</span><span>Ideas into impact</span></div>
+<div class="art-vertical">AURELIA STUDIO — EST. 2024</div>
+</div>
+
+</div>
+
+<div class="container hero-bottom">
+<span>STRATEGY</span><i></i>
+<span>CREATIVITY</span><i></i>
+<span>TECHNOLOGY</span><i></i>
+<span>GROWTH</span>
+</div>
+</section>
+
+<section class="intro section-pad" id="about">
+<div class="container intro-grid">
+<div>
+<p class="eyebrow dark"><span class="eyebrow-line"></span> A BETTER WAY FORWARD</p>
+<h2>Good work gets noticed.<br><em>Great work moves</em><br>business forward.</h2>
+</div>
+
+<div class="intro-content">
+<p class="large-copy">Your business deserves more than a template solution. It deserves a clear point of view, a strong identity and digital experiences that make people take action.</p>
+<p>We bring strategy, design and technology together to help you connect with the right people and build momentum that lasts.</p>
+<a class="dark-link" href="#contact">Get to know us <span>↗</span></a>
+</div>
+</div>
+</section>
+
+<section class="services section-pad" id="services">
+<div class="container">
+<div class="section-heading">
+<div>
+<p class="eyebrow"><span class="eyebrow-line"></span> WHAT WE BRING TO THE TABLE</p>
+<h2>Clarity first.<br><em>Impact always.</em></h2>
+</div>
+<p class="heading-note">The right mix of thinking and making to take your business where it needs to go.</p>
+</div>
+
+<div class="service-grid">
+
+<article class="service-card">
+<span class="service-number">01</span>
+<div class="service-icon">✳</div>
+<h3>Brand strategy</h3>
+<p>Find your difference, sharpen your message and build a brand people remember.</p>
+<a href="#contact" aria-label="Discuss brand strategy">↗</a>
+</article>
+
+<article class="service-card">
+<span class="service-number">02</span>
+<div class="service-icon">◈</div>
+<h3>Web design</h3>
+<p>Beautiful, intuitive websites designed to turn first impressions into lasting relationships.</p>
+<a href="#contact" aria-label="Discuss web design">↗</a>
+</article>
+
+<article class="service-card">
+<span class="service-number">03</span>
+<div class="service-icon">⌘</div>
+<h3>Digital growth</h3>
+<p>Practical digital experiences and campaigns that help your business move forward.</p>
+<a href="#contact" aria-label="Discuss digital growth">↗</a>
+</article>
+
+<article class="service-card">
+<span class="service-number">04</span>
+<div class="service-icon">✧</div>
+<h3>Creative direction</h3>
+<p>A consistent visual voice across every touchpoint, from the first click to the final detail.</p>
+<a href="#contact" aria-label="Discuss creative direction">↗</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="statement" id="work">
+<div class="container statement-inner">
+<p class="eyebrow"><span class="eyebrow-line"></span> OUR POINT OF VIEW</p>
+<h2>Don't just keep up.<br><em>Set the pace.</em></h2>
+<p>We believe progress happens when clear thinking meets courageous creativity. Every detail should have a purpose. Every move should take you somewhere.</p>
+<a class="button button-outline" href="#contact">Let's build what's next <span>↗</span></a>
+</div>
+</section>
+
+<section class="process section-pad">
+<div class="container">
+
+<div class="section-heading">
+<div>
+<p class="eyebrow dark"><span class="eyebrow-line"></span> HOW WE WORK</p>
+<h2>Simple process.<br><em>Serious intent.</em></h2>
+</div>
+<p class="heading-note dark-note">No unnecessary complexity. Just a considered process that keeps the work focused and moving.</p>
+</div>
+
+<div class="process-list">
+
+<div class="process-item">
+<span>01</span>
+<div><h3>Listen & understand</h3><p>We start with your goals, your audience and the challenge in front of you.</p></div>
+<b>↗</b>
+</div>
+
+<div class="process-item">
+<span>02</span>
+<div><h3>Shape the direction</h3><p>We turn what we learn into a clear plan with purposeful creative direction.</p></div>
+<b>↗</b>
+</div>
+
+<div class="process-item">
+<span>03</span>
+<div><h3>Create & refine</h3><p>We bring the idea to life, test the details and make the experience feel right.</p></div>
+<b>↗</b>
+</div>
+
+<div class="process-item">
+<span>04</span>
+<div><h3>Launch & grow</h3><p>We help you move forward with confidence and learn from what comes next.</p></div>
+<b>↗</b>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="contact section-pad" id="contact">
+<div class="container contact-grid">
+
+<div>
+<p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+<h2>Have a good<br>idea? Let's make<br><em>it happen.</em></h2>
+<p class="contact-copy">Tell us what you're working on. We'd love to hear where you want to go.</p>
+<a class="email-link" href="mailto:hello@example.com">hello@example.com <span>↗</span></a>
+</div>
+
+<form class="contact-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
+
+<label for="name">Your name</label>
+<input id="name" name="name" type="text" placeholder="What should we call you?" required>
+
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+<label for="message">A little about your project</label>
+<textarea id="message" name="message" rows="4" placeholder="Tell us what you have in mind..." required></textarea>
+
+<button class="button button-gold" type="submit">Send your message <span>↗</span></button>
+<small>This demo form opens your email application. Connect a form service or backend to receive submissions directly.</small>
+
+</form>
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<div class="container footer-top">
+<a class="brand" href="#home"><span class="brand-mark">A</span><span>AURELIA<span class="brand-dot">.</span></span></a>
+<p>Thoughtful strategy. Distinctive creativity.<br>Digital experiences that move business forward.</p>
+<a href="#home" class="back-top">BACK TO TOP ↑</a>
+</div>
+
+<div class="container footer-bottom">
+<span>© 2026 Aurelia Studio. All rights reserved.</span>
+<span>Designed with purpose.</span>
+<div>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
